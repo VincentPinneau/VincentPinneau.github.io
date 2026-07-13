@@ -1,46 +1,304 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>PowerBI Templates - Vincent Pinneau</title>
-  </head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Power BI portfolio of Vincent Pinneau — Data Quality, Finance, HR and Logistics dashboards.">
+  <title>Vincent Pinneau — Power BI Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --ink: #1a2332;
+      --muted: #5b6б7d;
+      --muted: #5b6b7d;
+      --accent: #f2c811;      /* Power BI yellow */
+      --accent-dark: #d9b000;
+      --navy: #10243e;
+      --border: #e3e8ef;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(16, 36, 62, .07);
+    }
 
-    <h1>Data Quality Power BI Template</h1>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <iframe 
-      width="100%" 
-      height="800" 
-      src="https://app.powerbi.com/view?r=eyJrIjoiY2I4YTI4ZWQtZDMyNC00NDBmLTk0ZjctYTk4NTI0ODQyNGVkIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9" 
-      frameborder="0" 
-      allowFullScreen="true">
-    </iframe>
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
-    <iframe
-      title="Finance PowerBI report"
-      width="100%"
-      height="800"
-      src="https://app.powerbi.com/view?r=eyJrIjoiY2Y0MmU1NjktNWJkMi00MWU2LWIxOTktNzE2MmU4MWZjMDNhIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9"
-      frameborder="0"
-      allowFullScreen="true">
-    </iframe>
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
-    <iframe title="HR PowerBI Report"
-      width="100%"
-      height="800"
-      src="https://app.powerbi.com/view?r=eyJrIjoiZTRkYzJiMTQtMmVlMy00MGFjLWE0OTctNGU4ZWRjMzI2Njc3IiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9"
-      frameborder="0"
-      allowFullScreen="true">
-    </iframe>
+    /* ---------- Header / hero ---------- */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3a5f 60%, #2a5285 100%);
+      color: #fff;
+      padding: 72px 24px 88px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(242, 200, 17, .15);
+      color: var(--accent);
+      border: 1px solid rgba(242, 200, 17, .4);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: #c6d3e2;
+      font-size: 1.05rem;
+    }
+    .hero .actions a {
+      display: inline-block;
+      margin: 4px 6px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .hero .actions a:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--navy); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
 
-    <iframe
-      title="Logistic PowerBI Report"
-      width="100%"
-      height="800"
-      src="https://app.powerbi.com/view?r=eyJrIjoiMDhhZWI2N2EtNTYzYy00MGMyLTgyOTUtZTI3NGQ1MTdkOTMyIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9"
-      frameborder="0"
-      allowFullScreen="true">  
-    </iframe>
+    /* ---------- Sticky nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background .15s ease, color .15s ease;
+    }
+    nav a:hover { background: var(--bg); color: var(--ink); }
 
-  </body>
+    /* ---------- Report sections ---------- */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 20px;
+      display: grid;
+      gap: 64px;
+    }
+    .report { scroll-margin-top: 90px; }
+    .report-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .report-head .num {
+      font-size: .85rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      letter-spacing: .1em;
+    }
+    .report h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+    .report .desc {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 14px;
+    }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tag {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #eef2f7;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .frame-card iframe {
+      display: block;
+      width: 100%;
+      height: 75vh;
+      min-height: 540px;
+      border: 0;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--navy);
+      color: #c6d3e2;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    footer h3 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    footer .fine { margin-top: 20px; font-size: .8rem; color: #7d8fa4; color: #7d8fa4; }
+
+    @media (max-width: 640px) {
+      .frame-card iframe { height: 65vh; min-height: 420px; }
+      .hero { padding: 56px 18px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="badge">Power BI Portfolio</span>
+    <h1>Vincent Pinneau<br><span>Data Analyst &amp; Power BI Developer</span></h1>
+    <p>
+      A collection of interactive Power BI dashboards covering data quality, finance,
+      HR and logistics. Every report below is live — click through the pages,
+      use the slicers and explore the data.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="mailto:vincent.pinneau@gmail.com">Get in touch</a>
+      <a class="btn-ghost" href="#data-quality">View the dashboards ↓</a>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#data-quality">Data Quality</a>
+      <a href="#finance">Finance</a>
+      <a href="#hr">Human Resources</a>
+      <a href="#logistics">Logistics</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="report" id="data-quality">
+      <div class="report-head">
+        <span class="num">01</span>
+        <h2>Data Quality Monitoring</h2>
+      </div>
+      <p class="desc">
+        A reusable template to audit any dataset: completeness, duplicates, outliers
+        and column-level profiling, so issues are caught before they reach production reports.
+      </p>
+      <div class="tags">
+        <span class="tag">Power Query</span><span class="tag">DAX</span><span class="tag">Data Profiling</span>
+      </div>
+      <div class="frame-card">
+        <iframe title="Data Quality Power BI report" loading="lazy" allowfullscreen
+          src="https://app.powerbi.com/view?r=eyJrIjoiY2I4YTI4ZWQtZDMyNC00NDBmLTk0ZjctYTk4NTI0ODQyNGVkIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="report" id="finance">
+      <div class="report-head">
+        <span class="num">02</span>
+        <h2>Finance Dashboard</h2>
+      </div>
+      <p class="desc">
+        P&amp;L overview with revenue, margin and cost breakdowns, period-over-period
+        comparisons and drill-through to transaction detail.
+      </p>
+      <div class="tags">
+        <span class="tag">Financial Reporting</span><span class="tag">Time Intelligence</span><span class="tag">DAX</span>
+      </div>
+      <div class="frame-card">
+        <iframe title="Finance Power BI report" loading="lazy" allowfullscreen
+          src="https://app.powerbi.com/view?r=eyJrIjoiY2Y0MmU1NjktNWJkMi00MWU2LWIxOTktNzE2MmU4MWZjMDNhIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="report" id="hr">
+      <div class="report-head">
+        <span class="num">03</span>
+        <h2>Human Resources Analytics</h2>
+      </div>
+      <p class="desc">
+        Headcount, turnover, absenteeism and diversity KPIs, designed to give HR teams
+        a single view of workforce trends.
+      </p>
+      <div class="tags">
+        <span class="tag">HR KPIs</span><span class="tag">Data Modeling</span><span class="tag">Visualization</span>
+      </div>
+      <div class="frame-card">
+        <iframe title="HR Power BI report" loading="lazy" allowfullscreen
+          src="https://app.powerbi.com/view?r=eyJrIjoiZTRkYzJiMTQtMmVlMy00MGFjLWE0OTctNGU4ZWRjMzI2Njc3IiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="report" id="logistics">
+      <div class="report-head">
+        <span class="num">04</span>
+        <h2>Logistics &amp; Supply Chain</h2>
+      </div>
+      <p class="desc">
+        Delivery performance, stock levels and carrier analysis to track on-time delivery
+        and spot bottlenecks across the supply chain.
+      </p>
+      <div class="tags">
+        <span class="tag">Supply Chain KPIs</span><span class="tag">Geo Analysis</span><span class="tag">DAX</span>
+      </div>
+      <div class="frame-card">
+        <iframe title="Logistics Power BI report" loading="lazy" allowfullscreen
+          src="https://app.powerbi.com/view?r=eyJrIjoiMDhhZWI2N2EtNTYzYy00MGMyLTgyOTUtZTI3NGQ1MTdkOTMyIiwidCI6ImU1ZDE1MDY5LTQxYTItNDhiZS1hM2YzLWQ3ZjUyZGIxNjQyNSIsImMiOjh9">
+        </iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <h3>Let's talk</h3>
+    <p>Open to data analyst / BI opportunities.</p>
+    <p><a href="mailto:vincent.pinneau@gmail.com">vincent.pinneau@gmail.com</a></p>
+    <p class="fine">© 2026 Vincent Pinneau · Built with Power BI · Hosted on GitHub Pages</p>
+  </footer>
+
+</body>
 </html>
